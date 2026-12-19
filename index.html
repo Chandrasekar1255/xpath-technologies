@@ -386,3 +386,499 @@
     }
     .cta-box h2 { margin: 0 0 8px; font-size: clamp(1.45rem, 2.8vw, 1.9rem); }
     .cta-box p { margin: 0; color: #dbeafe; max-width: 600px; }
+
+    /* Contact */
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .contact-item:last-child { border-bottom: 0; }
+    .contact-item strong { display: block; color: var(--navy); font-size: 0.92rem; }
+    .contact-item a, .contact-item span { color: var(--muted); font-size: 0.95rem; }
+    .contact-item a:hover { color: var(--blue); }
+
+    form { display: grid; gap: 16px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    label { display: block; font-size: 0.86rem; font-weight: 600; margin-bottom: 6px; color: var(--navy); }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font: inherit;
+      font-size: 0.95rem;
+      background: #f8fafc;
+      color: var(--text);
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      background: #fff;
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.16);
+    }
+    textarea { min-height: 118px; resize: vertical; }
+    .status { font-size: 0.92rem; color: #0f766e; font-weight: 500; min-height: 22px; }
+
+    /* Footer */
+    footer {
+      background: var(--navy);
+      color: #cbd5e1;
+      padding: 56px 0 28px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+      gap: 32px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    footer h4 { margin: 0 0 14px; color: #fff; font-size: 0.98rem; }
+    footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; font-size: 0.92rem; }
+    footer ul a:hover { color: #67e8f9; }
+    .copyright {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 22px;
+      font-size: 0.86rem;
+      color: #94a3b8;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .strip-card { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .menu-toggle { display: inline-block; }
+      nav {
+        display: none;
+        position: absolute;
+        top: 74px;
+        left: 0;
+        right: 0;
+        background: var(--navy);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 18px 24px 26px;
+        gap: 14px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      }
+      nav.open { display: flex; }
+      .grid-2, .grid-3, .form-row, .strip-card, .footer-grid { grid-template-columns: 1fr; }
+      .cta-box { padding: 32px 24px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a class="brand" href="#home">
+        <span class="brand-mark">XP</span>
+        <span>XPATH Technologies</span>
+      </a>
+      <button class="menu-toggle" id="menuBtn" aria-label="Toggle navigation">&#9776;</button>
+      <nav id="navMenu">
+        <a href="#home">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#services">Services</a>
+        <a href="#projects">Our Projects</a>
+        <a href="#contact">Contact Us</a>
+        <a class="btn btn-primary" href="#contact">Get in Touch</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">Reliable &bull; Scalable &bull; Tailored Software</div>
+        <h1>Custom Software Solutions for <span>Your Business.</span></h1>
+        <p>We help businesses streamline operations, automate daily workflows, and make smarter decisions through reliable, scalable, and customized software solutions built around your unique requirements.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#services">Explore Our Services</a>
+          <a class="btn btn-outline" href="#contact">Discuss Your Project</a>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="win-dots"><span></span><span></span><span></span></div>
+        <div class="mock-stat-grid">
+          <div class="mock-stat">
+            <small>Core Platform</small>
+            <strong>.NET &amp; C#</strong>
+          </div>
+          <div class="mock-stat">
+            <small>Data &amp; Reports</small>
+            <strong>SQL Server</strong>
+          </div>
+        </div>
+        <div class="mock-code">
+          <span class="c-kw">public class</span> <span class="c-fn">BusinessSolution</span><br />
+          {<br />
+          &nbsp;&nbsp;<span class="c-kw">string</span> Focus = <span class="c-str">"Custom Software"</span>;<br />
+          &nbsp;&nbsp;<span class="c-kw">string</span> Quality = <span class="c-str">"Reliable &amp; Scalable"</span>;<br />
+          &nbsp;&nbsp;<span class="c-kw">string</span> Support = <span class="c-str">"End-to-End"</span>;<br />
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container strip">
+    <div class="strip-card">
+      <div class="strip-item">
+        <strong>6+ Core Services</strong>
+        <span>Software, Web, Desktop &amp; Data</span>
+      </div>
+      <div class="strip-item">
+        <strong>Business-First</strong>
+        <span>Tailored to real workflows</span>
+      </div>
+      <div class="strip-item">
+        <strong>Clean Architecture</strong>
+        <span>Maintainable &amp; scalable code</span>
+      </div>
+      <div class="strip-item">
+        <strong>Direct Support</strong>
+        <span>Clear communication always</span>
+      </div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">Who We Are</span>
+        <h2>About XPATH Technologies</h2>
+        <p>XPATH Technologies delivers practical and customized software solutions that help businesses improve efficiency, simplify processes, and achieve sustainable growth through dependable technology.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Our Story &amp; Focus</h3>
+          <p>We started XPATH Technologies to bridge the gap between complex enterprise software and the practical day-to-day needs of growing businesses. Every application we design focuses on usability, performance, and long-term maintainability.</p>
+          <p><strong>Leadership:</strong> Chandrasekar &amp; Team &mdash; Software Engineering &amp; Database Solutions</p>
+        </div>
+        <div class="card">
+          <h3>Mission, Vision &amp; Values</h3>
+          <p><strong>Mission:</strong> Provide reliable, efficient, and customized technology solutions that help businesses simplify operations and achieve sustainable growth.</p>
+          <p><strong>Vision:</strong> Become a trusted technology partner delivering innovative software and digital solutions that create lasting value.</p>
+          <p><strong>Values:</strong> Quality, integrity, innovation, customer satisfaction, reliability, and continuous learning.</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 24px;">
+        <h3>Why Choose Us?</h3>
+        <div class="grid-2" style="margin-top: 14px;">
+          <ul class="check-list">
+            <li><span class="check-dot">&#10003;</span><span>Customized solutions built around your exact business needs</span></li>
+            <li><span class="check-dot">&#10003;</span><span>Quality-focused, dependable development standards</span></li>
+            <li><span class="check-dot">&#10003;</span><span>Practical and scalable technology choices</span></li>
+          </ul>
+          <ul class="check-list">
+            <li><span class="check-dot">&#10003;</span><span>Clear communication and customer-first service</span></li>
+            <li><span class="check-dot">&#10003;</span><span>Ongoing maintenance and enhancements whenever required</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">What We Do</span>
+        <h2>Software Development Services</h2>
+        <p>From custom business applications to SQL Server optimization and automated reporting, we build systems that keep your operations running smoothly.</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <div class="icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </div>
+          <h3>Custom Software Development</h3>
+          <p>Business-specific software, workflow automation, customization, and process improvement tailored to how your team works.</p>
+          <a class="link-more" href="#contact">Discuss Service &rarr;</a>
+        </article>
+
+        <article class="card">
+          <div class="icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg>
+          </div>
+          <h3>Web Application Development</h3>
+          <p>Responsive business web apps, customer portals, internal management systems, and clean interactive dashboards.</p>
+          <a class="link-more" href="#contact">Discuss Service &rarr;</a>
+        </article>
+
+        <article class="card">
+          <div class="icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <h3>Windows / Desktop Applications</h3>
+          <p>Fast, reliable custom Windows applications and desktop business tools engineered for everyday operational speed.</p>
+          <a class="link-more" href="#contact">Discuss Service &rarr;</a>
+        </article>
+
+        <article class="card">
+          <div class="icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
+          </div>
+          <h3>Database Development</h3>
+          <p>Microsoft SQL Server design, complex SQL queries, stored procedures, performance tuning, and safe data migration.</p>
+          <a class="link-more" href="#contact">Discuss Service &rarr;</a>
+        </article>
+
+        <article class="card">
+          <div class="icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          </div>
+          <h3>Business Reporting Solutions</h3>
+          <p>Crystal Reports design, customized operational and financial reports, dashboards, and reporting enhancements.</p>
+          <a class="link-more" href="#contact">Discuss Service &rarr;</a>
+        </article>
+
+        <article class="card">
+          <div class="icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          </div>
+          <h3>Maintenance &amp; Support</h3>
+          <p>Timely bug fixing, version upgrades, feature enhancements, and continuous application care as your business grows.</p>
+          <a class="link-more" href="#contact">Discuss Service &rarr;</a>
+        </article>
+      </div>
+
+      <div class="tech-wrap">
+        <h3>Technology Expertise</h3>
+        <div class="pill-list">
+          <span class="pill">.NET</span>
+          <span class="pill">C#</span>
+          <span class="pill">Microsoft SQL Server</span>
+          <span class="pill">SQL</span>
+          <span class="pill">Crystal Reports</span>
+          <span class="pill">HTML</span>
+          <span class="pill">CSS</span>
+          <span class="pill">JavaScript</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">Portfolio</span>
+        <h2>Our Projects</h2>
+        <p>Demonstration previews showcasing the types of business systems and reporting solutions we build.</p>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <span class="badge">Demo Preview</span>
+          <h3>Operations &amp; Inventory Portal</h3>
+          <p>Centralized web management dashboard designed to track stock levels, purchase approvals, supplier records, and order history in real time.</p>
+          <div class="meta-tags">
+            <span>.NET</span><span>C#</span><span>SQL Server</span><span>HTML/CSS/JS</span>
+          </div>
+        </article>
+        <article class="card">
+          <span class="badge">Demo Preview</span>
+          <h3>Automated Reporting Suite</h3>
+          <p>Structured reporting workflow consolidating daily operational data into scheduled Crystal Reports and export-ready executive summaries.</p>
+          <div class="meta-tags">
+            <span>SQL Server</span><span>Crystal Reports</span><span>C#</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top: 10px;">
+    <div class="container">
+      <div class="cta-box">
+        <div>
+          <h2>Have a Business Challenge? Let's Build the Right Solution.</h2>
+          <p>Tell us about your business requirements, and let's discuss how custom software can save time and drive efficiency.</p>
+        </div>
+        <a class="btn btn-primary" href="#contact">Contact Us Today &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">Get In Touch</span>
+        <h2>Contact Us</h2>
+        <p>Have an idea or need a custom software solution for your business? Reach out directly or send us an inquiry below.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Direct Contact</h3>
+          <div class="contact-item">
+            <div class="icon-box" style="margin:0;width:42px;height:42px;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div>
+              <strong>Business Email</strong>
+              <a href="mailto:xpathtechinfo@gmail.com">xpathtechinfo@gmail.com</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="icon-box" style="margin:0;width:42px;height:42px;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div>
+              <strong>Mobile Number</strong>
+              <a href="tel:9788719247">9788719247</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="icon-box" style="margin:0;width:42px;height:42px;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <strong>Location</strong>
+              <span>Tamil Nadu, India</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <form id="contactForm" novalidate>
+            <div class="form-row">
+              <div>
+                <label for="fullName">Full Name *</label>
+                <input id="fullName" name="fullName" type="text" placeholder="Your name" required />
+              </div>
+              <div>
+                <label for="company">Company Name</label>
+                <input id="company" name="company" type="text" placeholder="Optional" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div>
+                <label for="email">Email Address *</label>
+                <input id="email" name="email" type="email" placeholder="you@company.com" required />
+              </div>
+              <div>
+                <label for="phone">Mobile Number</label>
+                <input id="phone" name="phone" type="tel" placeholder="Optional" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div>
+                <label for="service">Service Required</label>
+                <select id="service" name="service">
+                  <option>Custom Software Development</option>
+                  <option>Web Application Development</option>
+                  <option>Desktop Application Development</option>
+                  <option>Mobile Application Development</option>
+                  <option>Database Solutions</option>
+                  <option>Reporting Solutions</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div>
+                <label for="subject">Subject *</label>
+                <input id="subject" name="subject" type="text" placeholder="Project inquiry" required />
+              </div>
+            </div>
+            <div>
+              <label for="message">Message *</label>
+              <textarea id="message" name="message" placeholder="Tell us about your requirements..." required></textarea>
+            </div>
+            <button class="btn btn-primary" type="submit">Send Inquiry</button>
+            <div class="status" id="formStatus" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>XPATH Technologies</h4>
+          <p style="font-size: 0.92rem; margin: 0;">Reliable custom software, web &amp; desktop applications, SQL Server databases, and Crystal Reports business reporting solutions.</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#projects">Our Projects</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#services">Custom Software</a></li>
+            <li><a href="#services">Web &amp; Desktop Apps</a></li>
+            <li><a href="#services">SQL Server Databases</a></li>
+            <li><a href="#services">Crystal Reports</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:xpathtechinfo@gmail.com">xpathtechinfo@gmail.com</a></li>
+            <li><a href="tel:9788719247">9788719247</a></li>
+            <li>Tamil Nadu, India</li>
+          </ul>
+        </div>
+      </div>
+      <div class="copyright">
+        <span>&copy; 2026 XPATH Technologies. All rights reserved.</span>
+        <span>Built with modern web standards</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navMenu = document.getElementById('navMenu');
+    menuBtn.addEventListener('click', () => navMenu.classList.toggle('open'));
+    navMenu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => navMenu.classList.remove('open'));
+    });
+
+    const form = document.getElementById('contactForm');
+    const statusEl = document.getElementById('formStatus');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const name = String(data.get('fullName') || '').trim();
+      const email = String(data.get('email') || '').trim();
+      const subject = String(data.get('subject') || '').trim();
+      const message = String(data.get('message') || '').trim();
+      if (!name || !email || !subject || !message) {
+        statusEl.textContent = 'Please fill in all required (*) fields.';
+        return;
+      }
+      const body = [
+        `Name: ${name}`,
+        `Company: ${data.get('company') || '-'}`,
+        `Email: ${email}`,
+        `Mobile: ${data.get('phone') || '-'}`,
+        `Service: ${data.get('service')}`,
+        '',
+        message
+      ].join('\n');
+      const mailto = `mailto:xpathtechinfo@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      statusEl.textContent = 'Opening your email client with the inquiry details...';
+      window.location.href = mailto;
+    });
+  </script>
+</body>
+</html>
